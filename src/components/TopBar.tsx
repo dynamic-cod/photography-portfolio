@@ -120,7 +120,7 @@ export function TopBar({
             onClick={onOpenDrawer}
             className="px-2.5 sm:px-3.5 py-1.5 rounded-full hairline-all text-[11px] sm:text-xs font-medium hover:opacity-75 transition-opacity cursor-pointer whitespace-nowrap"
           >
-            Info<span className="hidden sm:inline"> / Contact</span>
+            <span className="hidden sm:inline">Info / </span>Contact
           </button>
         </div>
       </div>
