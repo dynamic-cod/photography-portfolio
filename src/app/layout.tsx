@@ -60,9 +60,37 @@ const jetbrainsMono = localFont({
   display: "swap",
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: siteConfig.archiveTitle,
   description: `${siteConfig.name} — ${siteConfig.role}. ${siteConfig.series.All.description}`,
+  openGraph: {
+    type: "website",
+    title: siteConfig.archiveTitle,
+    description: `${siteConfig.name} — ${siteConfig.role}. ${siteConfig.series.All.description}`,
+    images: [
+      {
+        url: "/photos/nainital-20261020-110656.webp",
+        width: 2400,
+        height: 1351,
+        alt: `${siteConfig.name} — Visual Archive`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.archiveTitle,
+    description: `${siteConfig.name} — ${siteConfig.role}. ${siteConfig.series.All.description}`,
+    images: ["/photos/nainital-20261020-110656.webp"],
+  },
 };
 
 export default function RootLayout({
