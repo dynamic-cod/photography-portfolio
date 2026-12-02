@@ -112,23 +112,23 @@ export function GalleryGrid({
                   className="w-full h-full object-cover"
                 />
               </div>
-              <div className="mt-3.5 flex items-baseline justify-between gap-4">
-                <div>
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-[11px] text-muted">
-                      [{photo.frameCode}]
-                    </span>
-                    <h2 className="font-serif text-2xl tracking-tight group-hover:opacity-70 transition-opacity">
-                      {photo.title}
-                    </h2>
-                  </div>
-                  <p className="text-xs text-muted mt-0.5">
+              <div className="mt-3.5 space-y-1 min-w-0">
+                <div className="flex items-baseline gap-2.5 min-w-0">
+                  <span className="font-mono text-[11px] text-muted shrink-0">
+                    [{photo.frameCode}]
+                  </span>
+                  <h2 className="font-serif text-2xl tracking-tight leading-snug group-hover:opacity-70 transition-opacity truncate">
+                    {photo.title}
+                  </h2>
+                </div>
+                <div className="flex items-baseline justify-between gap-3 min-w-0">
+                  <p className="text-xs text-muted truncate">
                     {photo.location} &mdash; {photo.series}
                   </p>
+                  <span className="font-mono text-[11px] text-muted shrink-0 hidden sm:inline max-w-[48%] truncate">
+                    {photo.lens}
+                  </span>
                 </div>
-                <span className="font-mono text-[11px] text-muted shrink-0 hidden sm:inline">
-                  {photo.lens}
-                </span>
               </div>
             </article>
           ))}

@@ -71,12 +71,37 @@ export function DossierDrawer({ open, onClose }: DossierDrawerProps) {
       const payload = (await response.json()) as {
         success?: boolean;
         message?: string;
+        clientDispatch?: {
+          endpoint: string;
+          body: Record<string, string>;
+        };
       };
 
       if (!response.ok || !payload.success) {
         throw new Error(
           payload.message || "Unable to transmit inquiry. Please try again."
         );
+      }
+
+      if (payload.clientDispatch) {
+        const directRes = await fetch(payload.clientDispatch.endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload.clientDispatch.body),
+        });
+        const directPayload = (await directRes.json()) as {
+          success?: boolean;
+          message?: string;
+        };
+        if (!directRes.ok || !directPayload.success) {
+          throw new Error(
+            directPayload.message ||
+              "Unable to transmit inquiry. Please try again."
+          );
+        }
       }
 
       form.reset();

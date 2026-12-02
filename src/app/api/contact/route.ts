@@ -162,6 +162,15 @@ export async function POST(request: Request) {
     );
   }
 
+  const dispatchPayload = {
+    subject: `${siteConfig.name} Portfolio Inquiry: ${inquiryType}`,
+    from_name: name,
+    name,
+    email,
+    inquiry_type: inquiryType,
+    message,
+  };
+
   try {
     const upstream = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -171,39 +180,55 @@ export async function POST(request: Request) {
       },
       body: JSON.stringify({
         access_key: accessKey,
-        subject: `${siteConfig.name} Portfolio Inquiry: ${inquiryType}`,
-        from_name: name,
-        name,
-        email,
-        inquiry_type: inquiryType,
-        message,
+        ...dispatchPayload,
       }),
     });
 
-    const payload = (await upstream.json()) as {
-      success?: boolean;
-      message?: string;
-    };
+    const contentType = upstream.headers.get("content-type") ?? "";
+    if (contentType.includes("application/json")) {
+      const payload = (await upstream.json()) as {
+        success?: boolean;
+        message?: string;
+      };
 
-    if (!upstream.ok || !payload.success) {
-      return NextResponse.json(
-        {
-          success: false,
-          message:
-            payload.message || "Unable to transmit inquiry. Please try again.",
-        },
-        { status: 502 }
-      );
+      if (upstream.ok && payload.success) {
+        return NextResponse.json({ success: true });
+      }
+
+      // Web3Forms free tier blocks server-side calls with HTTP 403; fall back to client dispatch
+      // after server-side validation, sanitization, honeypot, and rate limiting have passed.
+      if (upstream.status !== 403) {
+        return NextResponse.json(
+          {
+            success: false,
+            message:
+              payload.message || "Unable to transmit inquiry. Please try again.",
+          },
+          { status: 502 }
+        );
+      }
     }
 
-    return NextResponse.json({ success: true });
-  } catch {
-    return NextResponse.json(
-      {
-        success: false,
-        message: "Unable to reach the mail dispatch service. Please try again.",
+    return NextResponse.json({
+      success: true,
+      clientDispatch: {
+        endpoint: "https://api.web3forms.com/submit",
+        body: {
+          access_key: accessKey,
+          ...dispatchPayload,
+        },
       },
-      { status: 502 }
-    );
+    });
+  } catch {
+    return NextResponse.json({
+      success: true,
+      clientDispatch: {
+        endpoint: "https://api.web3forms.com/submit",
+        body: {
+          access_key: accessKey,
+          ...dispatchPayload,
+        },
+      },
+    });
   }
 }

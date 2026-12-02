@@ -169,9 +169,13 @@ function formatFocalLength(focalLength) {
 function formatLens(exif, focalLengthStr) {
   const rawLens = exif?.LensModel || exif?.Lens || exif?.LensSpec;
   if (typeof rawLens === "string" && rawLens.trim()) {
-    const trimmed = rawLens.trim();
+    const trimmed = rawLens
+      .trim()
+      .replace(/^Samsung\s+Galaxy\s+S\d+\s+Ultra\s+Rear\s+/i, "")
+      .replace(/\s+Camera$/i, "")
+      .trim();
     if (focalLengthStr && !/\d+\s*mm/i.test(trimmed)) {
-      return `${focalLengthStr} · ${trimmed}`;
+      return `${focalLengthStr} ${trimmed}`;
     }
     return trimmed;
   }
