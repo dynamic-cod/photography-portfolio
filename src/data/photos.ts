@@ -178,7 +178,7 @@ export const PHOTOS: Photo[] = [
   {
     id: 10,
     frameCode: "10A",
-    title: "The Balloon Seller",
+    title: "The Cotton Candy Seller",
     series: "Street",
     location: "Uttar Pradesh, India",
     year: "2026",
@@ -187,7 +187,7 @@ export const PHOTOS: Photo[] = [
     camera: "Samsung Galaxy S24 Ultra",
     lens: "115mm Super Telephoto",
     settings: "1/400s · f/3.4 · ISO 32",
-    story: "Selective color isolating a bundle of vibrant balloons floating above a crowded afternoon street.",
+    story: "Selective color isolating glowing pink and yellow bags of cotton candy carried above a monochrome afternoon street.",
     url: "/photos/portraits-20260322-122335-1.webp",
   },
   {
