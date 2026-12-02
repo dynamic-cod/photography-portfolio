@@ -45,7 +45,11 @@ body {
   transition:
     background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-  overflow-x: clip;
+}
+
+.topbar-surface {
+  background-color: var(--bg);
+  background-color: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 
 .hairline-b {

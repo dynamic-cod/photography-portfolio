@@ -39,7 +39,7 @@ export function GalleryGrid({
   const plateCount = String(photos.length).padStart(2, "0");
 
   return (
-    <main className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-8 sm:pt-14 pb-24">
+    <main className="max-w-[1440px] mx-auto px-4 sm:px-8 pt-36 sm:pt-40 pb-24 overflow-x-clip">
       {/* Dynamic Series & Mode Editorial Header */}
       <section
         key={`${category}-${viewMode}`}

@@ -38,10 +38,8 @@ export function TopBar({
 
   return (
     <header
-      className="sticky top-0 z-30 backdrop-blur-md hairline-b"
-      style={{
-        backgroundColor: "color-mix(in srgb, var(--bg) 86%, transparent)",
-      }}
+      className="fixed top-0 inset-x-0 z-30 topbar-surface backdrop-blur-md hairline-b"
+      style={{ transform: "translate3d(0, 0, 0)" }}
     >
       <div className="max-w-[1440px] mx-auto px-3 sm:px-8 h-16 flex items-center justify-between gap-2 sm:gap-4">
         {/* Left: Photographer Identity */}
